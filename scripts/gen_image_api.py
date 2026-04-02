@@ -34,5 +34,5 @@ def generate_image_with_key(api_key, prompt, output_path):
         return False
 
 # Test Run
-API_KEY = "AIzaSyCRrdatYWm0obm1U6TWb214rGW8ySMHt1U"
+API_KEY = os.getenv("GOOGLE_API_KEY", "YOUR_API_KEY_HERE")
 generate_image_with_key(API_KEY, "Test", "test.png")

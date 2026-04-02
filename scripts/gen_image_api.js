@@ -20,5 +20,5 @@ async function listModels(apiKey) {
 }
 
 // 테스트 실행
-const API_KEY = "AIzaSyCRrdatYWm0obm1U6TWb214rGW8ySMHt1U";
+const API_KEY = process.env.GOOGLE_API_KEY || "YOUR_API_KEY_HERE";
 listModels(API_KEY);
