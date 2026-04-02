@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>텐트깔끄미 상세페이지 인포그래픽</title>
+    <!-- 귀여운 폰트 적용 (구글 폰트 주아체) -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fa; /* 배경은 은은한 회색 */
+        }
+        .infographic-container {
+            max-width: 800px; /* PC/모바일 호환 (상세페이지 표준 가로폭) */
+            margin: 0 auto;
+            background-color: #ffffff;
+            font-family: 'Jua', sans-serif;
+            color: #333333;
+            overflow: hidden;
+        }
+
+        /* 공통 섹션 스타일 */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .emoji-big {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 36px;
+            color: #4A4A4A;
+            margin-bottom: 20px;
+            word-break: keep-all;
+        }
+
+        .desc-box {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            font-size: 22px;
+            line-height: 1.6;
+            margin: 0 auto;
+            max-width: 90%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            word-break: keep-all;
+        }
+
+        /* 섹션 1: 인트로 (핑크/보라 파스텔) */
+        .sec-intro {
+            background: linear-gradient(135deg, #FFE4E1 0%, #FFF0F5 100%);
+        }
+        
+        /* 섹션 2: USP (민트/파란색 파스텔) */
+        .sec-usp {
+            background: linear-gradient(135deg, #E0FFFF 0%, #F0FFFF 100%);
+        }
+        
+        /* 섹션 3: 코어 서비스 (노란색/오렌지 파스텔) */
+        .sec-service {
+            background: linear-gradient(135deg, #FFFACD 0%, #FFFFE0 100%);
+        }
+        
+        /* 섹션 4: 프로세스 (연두색 파스텔) */
+        .sec-process {
+            background: linear-gradient(135deg, #F0FFF0 0%, #F5FFFA 100%);
+        }
+
+        /* 프로세스 화살표/카드 요소 */
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px auto;
+            width: 80%;
+            font-size: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .step-icon { font-size: 40px; margin-right: 15px; margin-left: 10px; }
+        .step-text { text-align: left; }
+
+        /* 섹션 5: 주의사항 (코랄/베이지) */
+        .sec-warning {
+            background: linear-gradient(135deg, #FFEBCD 0%, #FFEFD5 100%);
+        }
+
+        /* 강조 텍스트 */
+        .highlight {
+            color: #FF6B6B;
+            background-color: white;
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="infographic-container">
+
+    <!-- 섹션 1: 인트로 -->
+    <div class="section sec-intro">
+        <div class="emoji-big">🌧️⛺😥</div>
+        <div class="title">캠핑의 마당, 텐트 관리!<br>혹시 이런 막막함을 느끼시나요?</div>
+        <div class="desc-box">
+            우중 캠핑 후 젖은 텐트 트렁크 방치 중!<br>
+            장박 후 철수해보니 텐트 곳곳 피어오른 까만 곰팡이들!<br>
+            무거운 텐트, 좁은 아파트 욕실에서 도저히 자체 세탁 불가!<br><br>
+            이제 텐트 전문 케어 서비스 <br><span class="highlight">텐트깔끄미</span>에게 맡겨주세요!
+        </div>
+    </div>
+
+    <!-- 섹션 2: USP -->
+    <div class="section sec-usp">
+        <div class="emoji-big">👨‍⚕️✨🔍</div>
+        <div class="title">13년 노하우, 텐트 주치의!</div>
+        <div class="desc-box">
+            <strong>1. 원단 손상 최소화 원칙</strong><br>
+            무리하게 독한 약품으로 문지르지 않고 텐트의 수명을 지킵니다.<br><br>
+            <strong>2. 최적화된 곰팡이 제거</strong><br>
+            손상을 줄이는 최적의 타이밍! 곰팡이 균을 완벽히 사멸시킵니다.<br><br>
+            <strong>3. 투명하고 정직한 안내</strong><br>
+            무조건 새것처럼 지워진다고 거짓말하지 않습니다. 솔직하게 안내합니다!
+        </div>
+    </div>
+
+    <!-- 섹션 3: 코어 서비스 -->
+    <div class="section sec-service">
+        <div class="emoji-big">🫧🪄☔</div>
+        <div class="title">텐트깔끄미의 마법 케어</div>
+        
+        <div class="step-card">
+            <div class="step-icon">🫧</div>
+            <div class="step-text">
+                <strong>맞춤 텐트 세탁</strong><br>
+                원단/오염 상태에 맞춘 섬세한 세탁!
+            </div>
+        </div>
+        <div class="step-card">
+            <div class="step-icon">🪄</div>
+            <div class="step-text">
+                <strong>특수 곰팡이 제거</strong><br>
+                전용 제거제로 원단 손상 없이 깨끗하게!
+            </div>
+        </div>
+        <div class="step-card">
+            <div class="step-icon">☔</div>
+            <div class="step-text">
+                <strong>닉왁스(NIKWAX) 발수코팅</strong><br>
+                텐트가 비를 먹지 않게 뽀송한 발수력 부활!
+            </div>
+        </div>
+    </div>
+
+    <!-- 섹션 4: 프로세스 -->
+    <div class="section sec-process">
+        <div class="emoji-big">📦🚚✨</div>
+        <div class="title">이렇게 이용해주세요!</div>
+        
+        <div class="step-card">
+            <div class="step-icon">📱</div>
+            <div class="step-text">1. 카톡/전화 상담 및 결제</div>
+        </div>
+        <div class="step-card" style="justify-content: center; background:transparent; box-shadow:none; padding:0; margin:0; font-size:30px;">
+            ⬇️
+        </div>
+        <div class="step-card">
+            <div class="step-icon">📦</div>
+            <div class="step-text">2. 택배 발송 또는 방문 접수<br><span style="font-size:14px; color:#666;">※ 무거운 폴대, 팩, 망치는 꼭 빼주세요!</span></div>
+        </div>
+        <div class="step-card" style="justify-content: center; background:transparent; box-shadow:none; padding:0; margin:0; font-size:30px;">
+            ⬇️
+        </div>
+        <div class="step-card">
+            <div class="step-icon">🔎</div>
+            <div class="step-text">3. 입고 확인 및 맞춤 세탁 진행</div>
+        </div>
+        <div class="step-card" style="justify-content: center; background:transparent; box-shadow:none; padding:0; margin:0; font-size:30px;">
+            ⬇️
+        </div>
+        <div class="step-card">
+            <div class="step-icon">🎁</div>
+            <div class="step-text">4. 건조 및 포장 후 안전 배송!<br><span style="font-size:14px; color:#666;">(10만원 이상 텐트 무료배송 출고)</span></div>
+        </div>
+    </div>
+
+    <!-- 섹션 5: 주의사항 -->
+    <div class="section sec-warning">
+        <div class="emoji-big">🚨🙏</div>
+        <div class="title">고객님, 꼭 읽어주세요!</div>
+        <div class="desc-box">
+            <strong>✔ 완벽한 새 텐트? NO! 수명 연장? YES!</strong><br>
+            이염이나 찌든 때는 원단 보호를 위해 안 지워지는 흔적이 있을 수 있어요.<br><br>
+            <strong>✔ 수명 다한 코팅/심실링은 조심!</strong><br>
+            오래된 코팅과 심실링 테이프는 세탁 마찰에 떨어질 수 있는 자연 노후 현상입니다.<br><br>
+            <strong>✔ 곰팡이 예방의 핵심은 환기!</strong><br>
+            세탁 후 오랫동안 창고에 방치하면 곰팡이가 다시 핍니다! 가끔 열어서 숨을 쉬게 해주세요!
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

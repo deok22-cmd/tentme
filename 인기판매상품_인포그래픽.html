@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>텐트깔끄미 인기판매상품 인포그래픽</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #0f1117;
+    color: #eee;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ─── 헤더 ─── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .header .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #4ade80, #22d3ee);
+    color: #0f1117;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .header h1 span { color: #4ade80; }
+  .header .sub {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #888;
+  }
+
+  /* ─── KPI 카드 ─── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .kpi-card {
+    background: #1a1d27;
+    border: 1px solid #2a2d3a;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .kpi-card .icon { font-size: 32px; margin-bottom: 10px; }
+  .kpi-card .value {
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .kpi-card .value span { font-size: 14px; font-weight: 400; color: #888; margin-left: 4px; }
+  .kpi-card .label { font-size: 12px; color: #aaa; margin-top: 6px; }
+
+  /* ─── 섹션 ─── */
+  .section { margin-bottom: 52px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #2a2d3a;
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-wash   { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+  .icon-urethan{ background: linear-gradient(135deg, #f97316, #ef4444); }
+  .icon-skirt  { background: linear-gradient(135deg, #a855f7, #ec4899); }
+  .section-title { font-size: 20px; font-weight: 700; color: #fff; }
+  .section-count {
+    margin-left: auto;
+    font-size: 12px; color: #888;
+    background: #1a1d27;
+    border: 1px solid #2a2d3a;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ─── 바 차트 ─── */
+  .bar-list { display: flex; flex-direction: column; gap: 12px; }
+  .bar-item {
+    display: grid;
+    grid-template-columns: 180px 1fr 56px;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .bar-brand { font-size: 11px; color: #888; font-weight: 500; }
+  .bar-model { font-size: 13px; color: #ddd; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track {
+    background: #1e2132;
+    border-radius: 100px;
+    height: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 10px;
+    min-width: 30px;
+    transition: width 1s ease;
+  }
+  .bar-fill .fill-text {
+    font-size: 11px; font-weight: 700; color: #000;
+    white-space: nowrap;
+  }
+  .bar-qty {
+    font-size: 16px; font-weight: 900; color: #fff;
+    text-align: right;
+  }
+  .bar-qty .unit { font-size: 11px; color: #666; font-weight: 400; }
+
+  /* 그라디언트 테마별 */
+  .fill-wash    { background: linear-gradient(90deg, #3b82f6aa, #6366f1); }
+  .fill-urethan { background: linear-gradient(90deg, #f97316aa, #ef4444); }
+  .fill-skirt   { background: linear-gradient(90deg, #a855f7aa, #ec4899); }
+
+  /* 1위 강조 */
+  .bar-item.rank1 .bar-model { color: #fff; font-size: 14px; }
+  .bar-item.rank1 .bar-qty { color: #4ade80; font-size: 18px; }
+  .bar-item.rank1 .bar-track { height: 34px; }
+
+  /* ─── 상위 3개 메달 카드 ─── */
+  .medal-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .medal-card {
+    background: #1a1d27;
+    border: 1px solid #2a2d3a;
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+  }
+  .medal-card .medal-badge {
+    font-size: 22px;
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: #0f1117;
+    padding: 0 6px;
+  }
+  .medal-card .medal-brand { font-size: 11px; color: #888; margin-top: 12px; }
+  .medal-card .medal-model { font-size: 14px; font-weight: 700; color: #fff; margin: 4px 0; word-break: keep-all; }
+  .medal-card .medal-qty { font-size: 22px; font-weight: 900; }
+  .medal-card .medal-price { font-size: 11px; color: #aaa; margin-top: 4px; }
+  .m1 .medal-qty { color: #f59e0b; }
+  .m2 .medal-qty { color: #94a3b8; }
+  .m3 .medal-qty { color: #cd7c4a; }
+
+  /* ─── 푸터 ─── */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #2a2d3a;
+    font-size: 12px; color: #555;
+  }
+  .footer strong { color: #888; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="badge">2025년 10월 ~ 2026년 3월 · 최근 6개월</div>
+    <h1>텐트깔끄미<br><span>인기 판매 상품 랭킹</span></h1>
+    <div class="sub">www.tentme.co.kr | 상품별 실 판매수량(환불 제외) 기준</div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="icon">⛺</div>
+      <div class="value">147<span>개</span></div>
+      <div class="label">텐트세탁 1위<br>노스피크 에어텐트 a7/a6/a5</div>
+    </div>
+    <div class="kpi-card">
+      <div class="icon">🪟</div>
+      <div class="value">210<span>개</span></div>
+      <div class="label">우레탄창 1위<br>코베아 고스트 / 고스트플러스</div>
+    </div>
+    <div class="kpi-card">
+      <div class="icon">🧵</div>
+      <div class="value">7<span>개</span></div>
+      <div class="label">스커트작업 1위<br>DOD 도플갱어 원폴텐트</div>
+    </div>
+  </div>
+
+
+  <!-- ========== 텐트 세탁 ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-wash">⛺</div>
+      <div class="section-title">텐트 세탁 인기 순위</div>
+      <div class="section-count">판매수량 상위 10</div>
+    </div>
+
+    <!-- Top3 메달 카드 -->
+    <div class="medal-row">
+      <div class="medal-card m1">
+        <div class="medal-badge">🥇</div>
+        <div class="medal-brand">Northpeak</div>
+        <div class="medal-model">에어텐트<br>a7 / a6 / a5</div>
+        <div class="medal-qty">147개</div>
+        <div class="medal-price">150,000원</div>
+      </div>
+      <div class="medal-card m2">
+        <div class="medal-badge">🥈</div>
+        <div class="medal-brand">스노우피크 리빙쉘</div>
+        <div class="medal-model">리빙쉘<br>텐트세탁</div>
+        <div class="medal-qty">141개</div>
+        <div class="medal-price">100,000원</div>
+      </div>
+      <div class="medal-card m3">
+        <div class="medal-badge">🥉</div>
+        <div class="medal-brand">Snowpeak</div>
+        <div class="medal-model">랜드락<br>시리즈</div>
+        <div class="medal-qty">111개</div>
+        <div class="medal-price">110,000원</div>
+      </div>
+    </div>
+
+    <!-- 4위~ 바 차트 -->
+    <div class="bar-list">
+      <!-- 최대값 147 기준 % 계산 -->
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Snowpeak</span><span class="bar-model">대형 리빙쉘</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:63%"><span class="fill-text">4위 · 92개</span></div></div>
+        <div class="bar-qty">92<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Snowline</span><span class="bar-model">새턴 시리즈</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:49%"><span class="fill-text">5위 · 72개</span></div></div>
+        <div class="bar-qty">72<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Northpeak</span><span class="bar-model">퍼시픽오션</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:45%"><span class="fill-text">6위 · 66개</span></div></div>
+        <div class="bar-qty">66<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Kovea</span><span class="bar-model">네스트2 / 네스트W</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:35%"><span class="fill-text">7위 · 52개</span></div></div>
+        <div class="bar-qty">52<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Northpeak</span><span class="bar-model">아케디아맥스</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:27%"><span class="fill-text">8위 · 39개</span></div></div>
+        <div class="bar-qty">39<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">JEEP</span><span class="bar-model">실베스터</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:26%"><span class="fill-text">9위 · 38개</span></div></div>
+        <div class="bar-qty">38<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Snowpeak</span><span class="bar-model">리빙쉘</span></div>
+        <div class="bar-track"><div class="bar-fill fill-wash" style="width:19%"><span class="fill-text">10위 · 28개</span></div></div>
+        <div class="bar-qty">28<span class="unit">개</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========== 우레탄창 ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-urethan">🪟</div>
+      <div class="section-title">우레탄창 인기 순위</div>
+      <div class="section-count">판매수량 상위 10</div>
+    </div>
+
+    <div class="medal-row">
+      <div class="medal-card m1">
+        <div class="medal-badge">🥇</div>
+        <div class="medal-brand">코베아</div>
+        <div class="medal-model">고스트 /<br>고스트플러스</div>
+        <div class="medal-qty">210개</div>
+        <div class="medal-price">130,000원</div>
+      </div>
+      <div class="medal-card m2">
+        <div class="medal-badge">🥈</div>
+        <div class="medal-brand">코베아</div>
+        <div class="medal-model">고스트<br>팬텀</div>
+        <div class="medal-qty">76개</div>
+        <div class="medal-price">130,000원</div>
+      </div>
+      <div class="medal-card m3">
+        <div class="medal-badge">🥉</div>
+        <div class="medal-brand">스노우라인</div>
+        <div class="medal-model">새턴2룸 DX</div>
+        <div class="medal-qty">43개</div>
+        <div class="medal-price">130,000원</div>
+      </div>
+    </div>
+
+    <div class="bar-list">
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">도쿄크래프트</span><span class="bar-model">텐비</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:38%"><span class="fill-text">4위 · 40개</span></div></div>
+        <div class="bar-qty">40<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">코베아</span><span class="bar-model">몬스터</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:30%"><span class="fill-text">5위 · 32개</span></div></div>
+        <div class="bar-qty">32<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Snowpeak</span><span class="bar-model">랜드락</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:29%"><span class="fill-text">6위 · 31개</span></div></div>
+        <div class="bar-qty">31<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">스노우라인</span><span class="bar-model">새턴2룸</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:28%"><span class="fill-text">7위 · 29개</span></div></div>
+        <div class="bar-qty">29<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Snowpeak</span><span class="bar-model">랜드네스트</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:24%"><span class="fill-text">8위 · 25개</span></div></div>
+        <div class="bar-qty">25<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">헬리녹스</span><span class="bar-model">V타프 (V타프)</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:18%"><span class="fill-text">9위 · 19개</span></div></div>
+        <div class="bar-qty">19<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">노스피크</span><span class="bar-model">아케디아맥스</span></div>
+        <div class="bar-track"><div class="bar-fill fill-urethan" style="width:17%"><span class="fill-text">10위 · 18개</span></div></div>
+        <div class="bar-qty">18<span class="unit">개</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========== 스커트 작업 ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-skirt">🧵</div>
+      <div class="section-title">스커트 작업 인기 순위</div>
+      <div class="section-count">전체 표시</div>
+    </div>
+
+    <div class="bar-list">
+      <div class="bar-item rank1">
+        <div class="bar-label"><span class="bar-brand">DOD</span><span class="bar-model">도플갱어 원폴텐트 M/L</span></div>
+        <div class="bar-track"><div class="bar-fill fill-skirt" style="width:100%"><span class="fill-text">1위 · 7개</span></div></div>
+        <div class="bar-qty">7<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Coleman</span><span class="bar-model">터프스크린 LDX+</span></div>
+        <div class="bar-track"><div class="bar-fill fill-skirt" style="width:86%"><span class="fill-text">2위 · 6개</span></div></div>
+        <div class="bar-qty">6<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">노르디스크</span><span class="bar-model">레이사 6</span></div>
+        <div class="bar-track"><div class="bar-fill fill-skirt" style="width:57%"><span class="fill-text">3위 · 4개</span></div></div>
+        <div class="bar-qty">4<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Snowpeak</span><span class="bar-model">어메니티돔 시리즈</span></div>
+        <div class="bar-track"><div class="bar-fill fill-skirt" style="width:43%"><span class="fill-text">4위 · 3개</span></div></div>
+        <div class="bar-qty">3<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">Coleman</span><span class="bar-model">웨더마스터 4S/브리스돔 300</span></div>
+        <div class="bar-track"><div class="bar-fill fill-skirt" style="width:43%"><span class="fill-text">4위 · 3개</span></div></div>
+        <div class="bar-qty">3<span class="unit">개</span></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-label"><span class="bar-brand">노르디스크</span><span class="bar-model">레이사 4</span></div>
+        <div class="bar-track"><div class="bar-fill fill-skirt" style="width:14%"><span class="fill-text">6위 · 1개</span></div></div>
+        <div class="bar-qty">1<span class="unit">개</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 푸터 -->
+  <div class="footer">
+    <strong>텐트깔끄미</strong> · 031-989-6098 · www.tentme.co.kr<br>
+    경기도 김포시 통진읍 가현로 257-2 | @텐트깔끄미
+  </div>
+
+</div>
+</body>
+</html>
