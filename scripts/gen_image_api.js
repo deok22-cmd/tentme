@@ -1,3 +1,4 @@
+require('dotenv').config();
 async function listModels(apiKey) {
     const url = `https://generativelanguage.googleapis.com/v1/models?key=${apiKey}`;
 
