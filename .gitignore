@@ -3,5 +3,9 @@ node_modules/
 .DS_Store
 *.log
 .vscode/
+.claude/
 dist/
 build/
+tmp/
+video/*/
+
